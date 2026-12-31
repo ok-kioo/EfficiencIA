@@ -316,7 +316,7 @@ Para reportar um problema ou sugerir uma melhoria, abra uma [Issue](https://gith
 
 
 <p align="center">
-  <a href="https://github.com/usuario/nome-do-projeto">
+  <a href="https://github.com/ok-kioo/EfficiencIA">
     <img src="https://img.shields.io/badge/⭐-Favorite_o_projeto-yellow" alt="Star no projeto">
   </a>
 </p>
