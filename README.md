@@ -1,436 +1,299 @@
-# 🚀 EfficiencIA
+# EfficiencIA
 
- Plataforma inteligente para validação, análise e otimização de fluxos de processos de negócios (BPMN) utilizando Inteligência Artificial.
+[![Status](https://img.shields.io/badge/status-em_desenvolvimento-yellow)](https://github.com/ok-kioo/EfficiencIA)
+[![Licença](https://img.shields.io/badge/licença-AGPL--3.0-blue)](LICENSE)
+[![Versão](https://img.shields.io/badge/versão-0.1.0-informational)](https://github.com/ok-kioo/EfficiencIA)
+[![Contribuições](https://img.shields.io/badge/contribuições-aberto-brightgreen)](CONTRIBUTING.md)
 
+Plataforma para modelagem, validação e análise de processos BPMN com apoio de Inteligência Artificial.
 
----
+## Sobre
 
-## 📋 Sobre o projeto
+O EfficiencIA permite criar projetos, modelar fluxos BPMN no navegador e solicitar análises automatizadas. A plataforma utiliza agentes de IA por meio do n8n para identificar gargalos, erros de modelagem, oportunidades de automação e melhorias operacionais.
 
-O **EfficiencIA** é uma plataforma desenvolvida para gerenciar, analisar e otimizar processos de negócios. O sistema permite que usuários criem projetos, façam upload ou modelem fluxos BPMN e submetam esses fluxos a uma análise aprofundada realizada por um agente de Inteligência Artificial.
+Público-alvo:
 
-> **Arquitetura e desenvolvimento:** Este projeto foi concebido seguindo a metodologia **Spec-Driven Design (SDD)**, utilizando a plataforma **Lovable** como base para a definição e evolução das especificações. O desenvolvimento é orientado por especificações funcionais e técnicas, garantindo maior consistência entre requisitos, implementação e evolução do sistema.
+- Analistas de processos e negócios;
+- Gestores de operações;
+- Profissionais de gerenciamento de processos;
+- Equipes responsáveis pela melhoria contínua.
 
-A plataforma combina modelagem BPMN, análise automatizada e recursos de Inteligência Artificial para ajudar profissionais a identificar problemas e oportunidades de melhoria em seus processos.
+Diferenciais:
 
-### 🎯 O que o projeto faz?
+- Modelagem BPMN com `bpmn-js`;
+- Análises estruturadas com agentes de IA;
+- Orquestração de workflows com n8n;
+- Armazenamento vetorial de conhecimento com Qdrant;
+- Execução local de modelos de linguagem com Ollama;
+- Arquitetura multitenant com PostgreSQL e Row Level Security (RLS);
+- Geração de relatórios em PDF.
 
-O EfficiencIA analisa diagramas BPMN para identificar:
+## Demonstração
 
-* Gargalos operacionais;
-* Possíveis erros de modelagem;
-* Ineficiências nos processos;
-* Oportunidades de automação;
+O ambiente local fica disponível em:
 
-### 👥 Para quem foi desenvolvido?
+- Front-end: `http://localhost:8080`
+- API: `http://localhost:3000`
+- n8n: `http://localhost:5678`
 
-A plataforma foi pensada principalmente para:
+### Exemplo de projeto
 
-* Analistas de processos;
-* Analistas de negócios;
-* Gestores de operações;
-* Profissionais de BPM;
+<a href="https://ibb.co/6JWTh7kL"><img src="https://i.ibb.co/7N1ZcdqL/34b89eb1-3ed9-442a-bd94-25fc0b998ef9.png" alt="34b89eb1-3ed9-442a-bd94-25fc0b998ef9" border="0"></a><br /><a target='_blank' href='https://pt.imgbb.com/'>exemplos de html imgbb</a><br />
 
-### 💡 Qual problema resolve?
+## Funcionalidades
 
-A análise manual de processos pode ser demorada e está sujeita a erros. Em diagramas BPMN complexos, identificar gargalos, problemas de modelagem e oportunidades de melhoria pode exigir bastante tempo e conhecimento especializado.
+- [x] Criação e gerenciamento de projetos;
+- [x] Importação e edição de diagramas BPMN;
+- [x] Visualização de processos no navegador;
+- [x] Análise automática de processos por IA;
+- [x] Identificação de gargalos e erros de modelagem;
+- [x] Sugestões de melhoria e automação;
+- [x] Avaliação estruturada da qualidade do processo;
+- [x] Geração de relatórios em PDF;
+- [x] Cadastro, autenticação JWT e login com Google;
+- [x] Controle de acesso por plano;
+- [x] Isolamento multitenant com RLS;
+- [x] Integração com n8n, Ollama e Qdrant.
 
-O EfficiencIA busca automatizar parte desse trabalho utilizando Inteligência Artificial para fornecer uma análise estruturada do processo.
+## Tecnologias
 
-### ⭐ Principais diferenciais
+### Front-end
 
-* Integração com agente de Inteligência Artificial através do **n8n**;
-* Análise automatizada de processos;
-* Identificação de gargalos e oportunidades de melhoria;
-* Arquitetura multitenant;
-* Isolamento de dados utilizando **Row Level Security (RLS)** no PostgreSQL.
+- React 19;
+- TypeScript;
+- TanStack Router e TanStack Query;
+- Tailwind CSS 4;
+- Radix UI;
+- bpmn-js;
+- jsPDF;
+- Vite.
 
----
+### Back-end
 
-## 🎯 Objetivos
+- Node.js;
+- Express;
+- TypeScript;
+- Zod;
+- JWT e bcryptjs;
+- PostgreSQL client (`pg`).
 
-Os principais objetivos do EfficiencIA são:
+### Banco de dados e armazenamento
 
-* Permitir a criação e edição de processos diretamente pelo navegador;
-* Identificar gargalos e oportunidades de melhoria;
-* Gerar avaliações automatizadas dos processos;
-* Integrar agentes de Inteligência Artificial através do n8n;
+- PostgreSQL 16;
+- Supabase ou PostgreSQL compatível;
+- Redis 7;
+- Qdrant;
+- Ollama.
 
----
+### Ferramentas e infraestrutura
 
-## ✨ Funcionalidades
+- n8n;
+- Docker e Docker Compose;
+- Bun;
+- npm;
+- Git.
 
-### BPMN
+## Pré-requisitos
 
-* ✅ Suporte à notação BPMN através do `bpmn-js`.
-* ✅ Visualização de diagramas BPMN no navegador;
-* ✅ Manipulação e edição de diagramas BPMN;
-* ✅ Criação de projetos de processos;
-* ✅ Importação de diagramas;
+Antes de iniciar, instale:
 
-### Inteligência Artificial
+- [Git](https://git-scm.com/);
+- [Node.js](https://nodejs.org/) 20 ou superior;
+- [Bun](https://bun.sh/) para os scripts do monorepo;
+- [Docker](https://www.docker.com/) e Docker Compose;
+- Uma instância PostgreSQL ou Supabase;
+- Uma instância n8n para processamento das análises.
 
-* ✅ Avaliação automatizada de processos;
-* ✅ Identificação de gargalos;
-* ✅ Sugestões de melhoria;
-* ✅ Avaliação da qualidade da modelagem;
-* ✅ Geração de insights sobre processos;
-* ✅ Integração com agente de IA através do n8n;
-* ✅ Geração de relatórios PDF;
-
-### Dados e segurança
-
-* ✅ PostgreSQL;
-* ✅ Supabase;
-* ✅ Row Level Security (RLS);
-* ✅ Isolamento de dados entre usuários;
-* ✅ Controle de acesso por plano;
-* ✅ Senhas protegidas com `bcryptjs`;
-* ✅ Tokens de autenticação utilizando JWT.
-
----
-
-## 📸 Screenshots
-
-### Tela inicial
-<a href="https://ibb.co/bMgWZzb5"><img src="https://i.ibb.co/q3MyfkJY/Captura-de-tela-de-2026-08-14-21-02-40.png" alt="Captura-de-tela-de-2026-08-14-21-02-40" border="0"></a>
-
-### Exemplo de Projeto 
-<a href="https://ibb.co/N2TkWDQP"><img src="https://i.ibb.co/Jj3br604/Captura-de-tela-de-2026-08-14-21-02-30.png" alt="Captura-de-tela-de-2026-08-14-21-02-30" border="0"></a>
-
-
----
-
-## 🛠️ Tecnologias utilizadas
-
-### 🎨 Front-end
-
-* [React 19](https://react.dev/)
-* [TanStack](https://tanstack.com/)
-* [Tailwind CSS v4](https://tailwindcss.com/)
-* [Radix UI](https://www.radix-ui.com/)
-* [Lucide React](https://lucide.dev/)
-* [bpmn-js](https://bpmn.io/toolkit/bpmn-js/)
-* TypeScript
-
-### ⚙️ Back-end
-
-* [Node.js](https://nodejs.org/)
-* [Express](https://expressjs.com/)
-* [TypeScript](https://www.typescriptlang.org/)
-* [Zod](https://zod.dev/)
-* [JWT](https://jwt.io/)
-* [bcryptjs](https://www.npmjs.com/package/bcryptjs)
-
-### 🗄️ Banco de Dados & Cache
-
-* **[PostgreSQL 16](https://www.postgresql.org/)** (Banco de dados relacional principal)
-* **[Redis 7](https://redis.io/)** (Cache)
-* **[Qdrant](https://qdrant.tech/)** (Banco de dados vetorial para IA)
-
-### 🔌 Inteligência Artificial & Ferramentas
-
-* **[n8n](https://n8n.io/)**: Orquestração de workflows e agentes de IA
-* **[Ollama](https://ollama.com/)**: Execução de Modelos de Linguagem (LLM) rodando localmente
-* **Docker & Docker Compose**: Gerenciamento integrado e padronizado da infraestrutura
-
----
-
-## 📦 Pré-requisitos
-
-Antes de começar, certifique-se de ter instalado:
-
-* [Git](https://git-scm.com/)
-* [Node.js](https://nodejs.org/) `>= 20`
-* npm ou yarn
-* [Docker](https://www.docker.com/) — opcional
-* Uma instância PostgreSQL/Supabase
-* Uma instância n8n para processamento das análises de IA
-
-Verifique as versões instaladas:
+Verifique as ferramentas disponíveis:
 
 ```bash
 git --version
 node --version
-npm --version
+bun --version
 docker --version
+docker compose version
 ```
 
----
+## Instalação
 
-# 🚀 Instalação
+### Docker Compose
 
-O **EfficiencIA** pode ser executado facilmente utilizando **Docker Compose**, que sobe toda a infraestrutura necessária (Frontend, Backend, PostgreSQL, Redis, n8n, Qdrant e Ollama).
+O Docker Compose inicia o front-end, back-end, Redis, n8n, Qdrant e Ollama.
 
-## 1. Clone o repositório
+#### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/usuario/efficiencia.git
-cd efficiencia
+git clone https://github.com/ok-kioo/EfficiencIA.git
+cd EfficiencIA
 ```
 
-## 2. Configure as variáveis de ambiente
-
-Crie o arquivo `.env` na raiz do projeto utilizando o arquivo de exemplo:
+#### 2. Configure o ambiente
 
 ```bash
 cp .env.docker.example .env
 ```
 
-Edite as variáveis conforme necessário para o seu ambiente.
+Configure a conexão PostgreSQL/Supabase, o segredo JWT e as demais variáveis necessárias no arquivo `.env`.
 
-## 3. Inicie toda a stack
-
-Suba todos os serviços com Docker Compose:
+#### 3. Inicie os serviços
 
 ```bash
 docker compose up -d
 ```
 
-> 💡 Na primeira inicialização, as **migrations do banco de dados são executadas automaticamente** quando o container do back-end inicia.
+#### 4. Execute as migrations
 
-## 4. Acompanhe os logs (Opcional)
+As migrations são executadas automaticamente na inicialização do back-end.
 
-Para verificar se o back-end iniciou corretamente junto com o banco de dados:
+#### 5. Acesse a aplicação
+
+- Front-end: `http://localhost:8080`;
+- API: `http://localhost:3000`;
+- n8n: `http://localhost:5678`;
+- Qdrant: `http://localhost:6333`.
+
+Para acompanhar os logs:
 
 ```bash
 docker compose logs -f backend
 ```
 
-## 5. Acesse a aplicação
-
-Após todos os containers estarem em execução, os serviços estarão disponíveis em:
-
-| Serviço | URL |
-|---------|-----|
-| **Frontend** | `http://localhost:8080` |
-| **Backend** | `http://localhost:3000` |
-| **n8n** | `http://localhost:5678` |
-
----
-
-# ⚙️ Arquitetura de Containers
-
-O arquivo `docker-compose.yml` sobe toda a infraestrutura necessária para o funcionamento da plataforma.
-
-## Serviços
-
-| Serviço | Tecnologia | Porta | Propósito |
-|---------|------------|:-----:|-----------|
-| `frontend` | React + TanStack | `8080` | Interface web da plataforma |
-| `backend` | Node.js + Express | `3000` | API principal e regras de negócio |
-| `postgres` | PostgreSQL 16 | `5432` | Banco de dados relacional |
-| `redis` | Redis 7 | `6379` | Cache e suporte ao orquestrador |
-| `n8n` | n8n | `5678` | Orquestração dos agentes de IA |
-| `qdrant` | Qdrant | `6333` / `6334` | Banco vetorial para embeddings |
-| `ollama` | Ollama | `11434` | Execução local de modelos LLM |
-
----
-
-# 🔌 Configuração do n8n
-
-O fluxo de análise utiliza o n8n para receber as solicitações enviadas pelo back-end, processar os dados do processo BPMN, interagir com o **Ollama** e, quando necessário, consultar informações armazenadas no **Qdrant**.
-
-## 1. Acesse o n8n
-
-Com a stack Docker em execução, acesse:
-
-```text
-http://localhost:5678
-```
-
-Na primeira execução, o n8n solicitará a criação da conta de administrador.
-
-## 2. Importe o workflow
-
-1. Acesse **Workflows**;
-2. Selecione **Import from File**;
-3. Escolha o arquivo [n8n/efficiencIA.json](n8n/efficiencIA.json);
-4. Verifique as credenciais e configurações utilizadas pelo workflow;
-5. Salve o workflow.
-
-## 3. Configure o Ollama
-
-O n8n utiliza o **Ollama** para executar os modelos de linguagem localmente.
-
-O serviço fica disponível dentro da rede Docker através de:
-
-```text
-http://ollama:11434
-```
-
-Para verificar se o Ollama está funcionando:
+Para interromper os serviços:
 
 ```bash
-docker compose logs -f ollama
+docker compose down
 ```
 
-Você também pode verificar os modelos disponíveis:
+## Configuração
 
-```bash
-docker exec -it ollama ollama list
+Crie o arquivo `.env` a partir do modelo correspondente ao seu modo de execução.
+
+Variáveis principais:
+
+```env
+DATABASE_URL=postgresql://usuario:senha@host:5432/postgres
+FRONTEND_URL=http://localhost:8080
+VITE_API_URL=http://localhost:3000
+JWT_SECRET=troque-este-valor
+JWT_EXPIRES_IN=7d
+N8N_WEBHOOK_URL=http://n8n:5678/webhook/assist-bpmn
+N8N_TIMEOUT_MS=60000
 ```
 
-Caso seja necessário baixar um modelo:
+Não versione credenciais, tokens, senhas ou arquivos `.env` com dados sensíveis.
+
+### Configuração do n8n
+
+O arquivo `n8n/efficiencIA.json` contém o workflow de análise utilizado pela plataforma.
+
+1. Acesse `http://localhost:5678`;
+2. Crie a conta de administrador;
+3. Importe o arquivo `n8n/efficiencIA.json`;
+4. Configure as credenciais utilizadas pelo workflow;
+5. Confirme o webhook `assist-bpmn`;
+6. Baixe o modelo utilizado pelo Ollama:
 
 ```bash
 docker exec -it ollama ollama pull <nome-do-modelo>
 ```
 
-> ⚠️ O modelo utilizado pelo workflow deve estar disponível no container do Ollama antes de executar uma análise.
+7. Salve e ative o workflow.
 
-## 5. Configure o Qdrant
+O Ollama está disponível na rede Docker em `http://ollama:11434`. O Qdrant está disponível em `http://qdrant:6333`.
 
-O **Qdrant** é utilizado como banco de dados vetorial para armazenamento e recuperação de embeddings utilizados durante o processo de análise.
+## Testes
 
-O serviço fica disponível na rede Docker através de:
+O repositório disponibiliza atualmente validações de compilação e lint no front-end:
 
-```text
-http://qdrant:6333
+```bash
+cd frontend
+bun run lint
+bun run build
 ```
 
-A interface HTTP pode ser acessada localmente através de:
+Para validar o back-end:
 
-```text
-http://localhost:6333
+```bash
+cd backend
+npm run build
 ```
 
-## 6. Ative o workflow
+Não há ainda uma pasta de testes automatizados configurada no projeto.
 
-Depois de configurar o webhook, Ollama e Qdrant:
+## Docker
 
-1. Abra o workflow de análise BPMN;
-2. Verifique as credenciais e variáveis utilizadas;
-3. Verifique o nó de Webhook;
-4. Verifique a conexão com o Ollama;
-5. Verifique a conexão com o Qdrant;
-6. Salve o workflow;
-7. Ative o workflow.
+Construir o front-end:
 
-
-> ⚠️ **Importante:** não versione credenciais, tokens, senhas ou chaves utilizadas pelo n8n, Ollama, Qdrant ou qualquer outro serviço.
-
----
-
-# 📖 Como usar
-
-Depois de rodar o **docker-compose**, acesse:
-
-```text
-http://localhost:8080
+```bash
+docker build -t efficiencia-frontend ./frontend
 ```
 
-## 🔄 Fluxo básico
+Construir o back-end:
 
-1. Cadastre-se ou faça login com seu e-mail;
-2. Opcionalmente, utilize o login com Google;
-3. Crie um novo projeto BPMN;
-4. Importe ou desenhe seu diagrama;
-5. Configure o processo conforme necessário;
-6. Solicite uma **Análise IA**;
-7. O back-end enviará os dados do processo para o agente através do n8n;
-8. O agente realizará a análise;
-9. O resultado será processado pelo back-end;
-10. Visualize os gargalos, sugestões e avaliação do processo.
+```bash
+docker build -t efficiencia-backend ./backend
+```
 
-> 💡 O recurso de análise por Inteligência Artificial é destinado aos usuários que possuem acesso ao plano correspondente.
+Executar toda a infraestrutura:
 
----
+```bash
+docker compose up -d
+```
 
-# 📁 Estrutura do projeto
-
-O EfficiencIA utiliza uma estrutura de **monorepo**, mantendo front-end e back-end no mesmo repositório.
+## Estrutura do Projeto
 
 ```text
-efficiencia/
-├── docker-compose.yml        # Orquestração completa da stack local
-├── .env.docker.example       # Modelo de variáveis globais do compose
-├── backend/                  # API Express, Node.js e scripts
-│   ├── migrations/           # Esquemas SQL e RLS do Postgres
-│   ├── src/                  # Controllers, Services e Repositories
+EfficiencIA/
+├── backend/
+│   ├── migrations/
+│   ├── src/
+│   │   ├── infra/
+│   │   └── modules/
 │   ├── Dockerfile
 │   └── package.json
-└── frontend/                 # Interface React / TanStack
-    ├── src/
-    ├── Dockerfile
-    └── package.json
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── contexts/
+│   │   ├── lib/
+│   │   ├── pages/
+│   │   ├── routes/
+│   │   └── services/
+│   ├── Dockerfile
+│   └── package.json
+├── n8n/
+│   └── efficiencIA.json
+├── docker-compose.yml
+├── CONTRIBUTING.md
+├── LICENSE
+└── README.md
 ```
 
----
+## Contribuição
 
-# 📄 Licença
+Contribuições são bem-vindas. Antes de enviar alterações, consulte o arquivo [CONTRIBUTING.md](CONTRIBUTING.md) para conhecer o fluxo de branches, regras de Pull Request e convenções adotadas.
 
-Este projeto está licenciado sob a
-[GNU Affero General Public License v3.0 ou posterior](https://www.gnu.org/licenses/agpl-3.0.html).
+Este projeto utiliza [Conventional Commits](https://www.conventionalcommits.org/) para padronização das mensagens de commit.
 
-Consulte o arquivo [`LICENSE`](LICENSE) para obter o texto completo da licença.
+Ao contribuir, você declara que suas alterações podem ser distribuídas sob os termos da licença deste repositório.
 
----
+## Licença
 
-# 🤝 Contribuindo
+Este projeto está licenciado sob os termos da [GNU Affero General Public License v3.0 ou posterior](https://www.gnu.org/licenses/agpl-3.0.html).
 
-Contribuições são bem-vindas!
+Consulte o arquivo [LICENSE](LICENSE) para obter o texto completo da licença.
 
-Antes de contribuir, certifique-se de que suas alterações estão de acordo com os padrões utilizados pelo projeto especificados no arquivo [CONTRIBUTING.md](CONTRIBUTING.md).
+## Suporte
 
-## Convenção de commits
+Para reportar um problema ou sugerir uma melhoria, abra uma [Issue](https://github.com/ok-kioo/EfficiencIA/issues) descrevendo:
 
-Este projeto utiliza [Conventional Commits](https://www.conventionalcommits.org/).
+- Passos para reproduzir o problema;
+- Comportamento esperado;
+- Comportamento atual;
+- Logs ou mensagens de erro;
+- Sistema operacional e versões utilizadas.
 
-## Licença das contribuições
-
-Ao contribuir com este projeto, você concorda que suas contribuições
-serão disponibilizadas sob os termos da GNU Affero General Public
-License v3.0 ou posterior.
-
----
-
-# ⭐ Apoie o projeto
-
-Se o **EfficiencIA** foi útil para você, considere apoiar o projeto:
-
-* ⭐ Dê uma estrela no repositório;
-* 🐛 Reporte problemas;
-* 💡 Sugira novas funcionalidades;
-* 🤝 Contribua com código;
-* 📢 Compartilhe o projeto;
-* 📚 Ajude a melhorar a documentação.
-
-Toda contribuição é bem-vinda!
-
-**Obrigado por apoiar o EfficiencIA! ❤️**
-
----
-
-# 📞 Suporte
-
-Encontrou um problema?
-
-Abra uma [Issue](https://github.com/efficiencia/efficiencia/issues) descrevendo, sempre que possível:
-
-1. O problema encontrado;
-2. Como reproduzi-lo;
-3. O comportamento esperado;
-4. O comportamento atual;
-5. Logs ou mensagens de erro;
-6. Sistema operacional;
-7. Versão do Node.js;
-8. Versão do projeto;
-9. Passos necessários para reproduzir o problema.
-
----
-
-# 📚 Documentação
-
-A documentação do projeto pode ser organizada nos seguintes recursos:
-
-* [Documentação principal](README.md)
-* [Guia de contribuição](CONTRIBUTING.md)
-* [Licença](LICENSE)
-
----
-
-## 👥 Equipe
+## Contribuidores
 
 <a href="https://github.com/EvertnRS">
   <img width="100" height="100" alt="image" src="https://github.com/user-attachments/assets/840eeb2e-2866-4a83-a86b-e97a498bde9f" />
@@ -446,12 +309,14 @@ A documentação do projeto pode ser organizada nos seguintes recursos:
 
 <div align="center">
 
-### 🚀 EfficiencIA
+### EfficiencIA
 
 **Transformando processos em decisões inteligentes.**
 
-<br>
 
-⭐ **Se gostou do projeto, deixe uma estrela!**
 
-</div>
+<p align="center">
+  <a href="https://github.com/usuario/nome-do-projeto">
+    <img src="https://img.shields.io/badge/⭐-Favorite_o_projeto-yellow" alt="Star no projeto">
+  </a>
+</p>
